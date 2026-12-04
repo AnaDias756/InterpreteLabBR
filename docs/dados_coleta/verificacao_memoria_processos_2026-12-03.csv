@@ -1,0 +1,10 @@
+cenario,processo,pss_kb,descricao
+pwa_tela_resultados,com.android.chrome,225702,processo principal do Chrome (casca do navegador)
+pwa_tela_resultados,com.android.chrome:privileged_process0,138364,processo de GPU do Chrome
+pwa_tela_resultados,com.android.chrome:sandboxed_process0,61181,renderizador (Blink + JavaScript da pagina)
+pwa_tela_resultados,com.android.chrome_zygote,4227,zygote do Chrome
+pwa_tela_resultados,com.sec.android.app.chromecustomizations,4394,pacote Samsung (excluido do total do Chrome)
+app_tela_resultados,com.anadias.interpretelabbr,110818,app React Native (processo unico)
+app_tela_resultados,com.android.chrome,196590,Chrome em segundo plano (nao usado na comparacao)
+app_tela_resultados,com.android.chrome:privileged_process0,59613,Chrome em segundo plano (nao usado na comparacao)
+app_tela_resultados,com.android.chrome:sandboxed_process0,56599,Chrome em segundo plano (nao usado na comparacao)
