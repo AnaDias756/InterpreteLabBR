@@ -55,14 +55,14 @@ O diferencial do projeto é a **fundamentação na realidade brasileira**:
 - 🔬 **Comparação PNS × referência do laudo** — destaca divergências entre as duas referências
 - ⚠️ **Severidade dos achados** (1–5) e 👨‍⚕️ **recomendação de especialidades**
 - 📝 **Briefing ao paciente** em linguagem acessível
-- 📱 **Multiplataforma** — PWA (React) e app móvel (Expo/React Native)
+- 📱 **Multiplataforma** — PWA (Next.js/React) e app móvel (Expo/React Native)
 
 ## 🏗️ Arquitetura
 
 ```
 ┌──────────────────┐     ┌──────────────────┐
-│   PWA (React)    │     │  App Móvel       │
-│  frontend-web/   │     │  (Expo / RN)     │
+│   PWA (Next.js)  │     │  App Móvel       │
+│  frontend-next/  │     │  (Expo / RN)     │
 └────────┬─────────┘     └────────┬─────────┘
          │        HTTP / JSON      │
          └────────────┬────────────┘
@@ -107,8 +107,9 @@ InterpreteLabBR/
 │       ├── rule_engine.py      # classificação PNS + comparação de referências
 │       ├── specialty_selector.py
 │       └── nlg.py              # geração do briefing ao paciente
-├── frontend-web/               # PWA (React + TypeScript) — deploy na Netlify
-│   └── src/{components,services,types,utils}/
+├── frontend-next/              # PWA (Next.js + TypeScript) — deploy na Netlify
+│   ├── src/{app,components,services,types}/
+│   └── public/sw.js            # service worker (offline)
 ├── mobile/                     # App móvel (Expo / React Native)
 │   └── src/{components,api.ts,config.ts,types.ts,theme.ts}
 ├── data/                       # Bases de configuração
@@ -148,13 +149,17 @@ uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ### 🌐 Frontend Web (PWA)
 
 ```bash
-cd frontend-web
+cd frontend-next
 npm install
-npm start                      # http://localhost:3000
+npm run dev                    # http://localhost:3000
 ```
 
-> Por padrão a API usada é a de produção (definida em `netlify.toml`). Para apontar
-> ao backend local, crie `frontend-web/.env` com `REACT_APP_API_URL=http://localhost:8000`.
+> Sem `NEXT_PUBLIC_API_URL`, o front-end usa o backend local (`http://localhost:8000`).
+> Para apontar a outro backend, crie `frontend-next/.env.local` com
+> `NEXT_PUBLIC_API_URL=https://...`. Em produção, a URL vem do `frontend-next/netlify.toml`.
+>
+> A versão anterior, em Create React App (`frontend-web/`, estudada no TCC), está preservada na tag
+> [`v1.0.0`](https://github.com/AnaDias756/InterpreteLabBR/tree/v1.0.0/frontend-web).
 
 ### 📱 App Móvel (Expo)
 
@@ -236,7 +241,7 @@ usa apenas os informados. Série branca e plaquetas em valor **absoluto** (/μL)
 | Componente | Plataforma | Branch | Observações |
 |---|---|---|---|
 | Backend | **Render** (Free) | `master` | Auto-Deploy; config em `render.yaml`. Veja [`RENDER_DEPLOY_GUIDE.md`](RENDER_DEPLOY_GUIDE.md) |
-| PWA | **Netlify** | `master` | Build automático; API definida em `frontend-web/netlify.toml` |
+| PWA | **Netlify** | `master` | Base directory `frontend-next`; build e URL da API em `frontend-next/netlify.toml` |
 | App móvel | **Expo / EAS Build** | — | `eas build -p android` (ou `--profile preview` para gerar APK de teste) |
 
 Um push para `master` dispara o redeploy automático do backend (Render) e do PWA (Netlify).
