@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 from dotenv import load_dotenv
 import logging
+import os
 import traceback
 
 # Carrega variáveis de ambiente do arquivo .env
@@ -134,17 +135,27 @@ async def shutdown_event():
     logger.info("🛑 API sendo finalizada...")
     logger.info("👋 Shutdown concluído")
 
-# 🆕 Adicionar CORS
+# CORS: apenas o front-end oficial pode chamar a API a partir de um navegador.
+# - ALLOWED_ORIGINS (variável de ambiente, separada por vírgulas) substitui a lista padrão.
+# - As prévias de PR do Netlify (deploy-preview-N--interpretlabbr) são liberadas por regex.
+# - CORS vale só para navegadores: o app em React Native não é afetado.
+DEFAULT_ALLOWED_ORIGINS = [
+    "https://interpretlabbr.netlify.app",  # produção (Netlify)
+    "http://localhost:3000",  # desenvolvimento local do front-end
+]
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+] or DEFAULT_ALLOWED_ORIGINS
+DEPLOY_PREVIEW_ORIGIN_REGEX = r"https://deploy-preview-\d+--interpretlabbr\.netlify\.app"
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",  # React dev server
-        "https://interpretlabbr.netlify.app",  # Netlify production
-        "https://interpretador-lab-backend.onrender.com",  # Backend URL
-        "*",  # Permitir todas as origens temporariamente para debug
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=DEPLOY_PREVIEW_ORIGIN_REGEX,
+    allow_credentials=False,  # a API não usa cookies nem login
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 

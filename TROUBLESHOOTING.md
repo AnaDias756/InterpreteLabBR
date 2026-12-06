@@ -10,7 +10,8 @@
 
 2. **✅ Configuração de CORS**
    - Backend atualizado para permitir conexões do Netlify
-   - CORS configurado para aceitar todas as origens temporariamente
+   - CORS restrito ao site oficial (`interpretlabbr.netlify.app`), às prévias de PR do Netlify e ao `localhost:3000`
+   - Para liberar outro endereço, defina `ALLOWED_ORIGINS` no Render (lista separada por vírgulas)
 
 3. **✅ Variáveis de Ambiente no Netlify**
    - `netlify.toml` atualizado com `REACT_APP_API_URL`
