@@ -1,7 +1,8 @@
 # InterpreteLabBR – front-end web (Next.js)
 
-Versão web (PWA) do InterpreteLabBR, migrada do Create React App (`../frontend-web`)
-para **Next.js 16** com **exportação estática** (`output: 'export'`).
+Versão web (PWA) do InterpreteLabBR, migrada do Create React App para **Next.js 16** com
+**exportação estática** (`output: 'export'`). A versão em CRA está preservada na tag
+[`v1.0.0`](https://github.com/AnaDias756/InterpreteLabBR/tree/v1.0.0/frontend-web).
 
 - Página única, pré-renderizada no build: o HTML já chega com o formulário e o
   React hidrata a página no navegador.
