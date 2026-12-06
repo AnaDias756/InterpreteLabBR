@@ -4,7 +4,7 @@
   "main": "index.ts",
   "dependencies": {
     "axios": "^1.17.0",
-    "expo": "54.0.35",
+    "expo": "~54.0.37",
     "expo-document-picker": "~14.0.8",
     "expo-status-bar": "~3.0.9",
     "react": "19.1.0",
